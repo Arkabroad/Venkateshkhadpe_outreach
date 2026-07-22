@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Venkatesh Khadpe | Cold Outreach Playbook</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;font-family:'Syne',system-ui,sans-serif}
+:root{
+  --bg:#090B0F;--bg2:#0F1218;--bg3:#151820;--surface:#1A1D26;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.04);
+  --violet:#7C6FE8;--violet-soft:rgba(124,111,232,0.12);--violet-mid:rgba(124,111,232,0.25);
+  --cream:#EDE9E3;--cream2:rgba(237,233,227,0.65);--cream3:rgba(237,233,227,0.35);--cream4:rgba(237,233,227,0.1);
+  --teal:#3DB89A;--teal-soft:rgba(61,184,154,0.1);
+  --amber:#D4973F;--red:#E05252;--green:#4ADE80;--green-soft:rgba(74,222,128,0.08);
+  --serif:'Instrument Serif',Georgia,serif;--sans:'Syne',system-ui,sans-serif;--mono:'DM Mono',monospace;
+}
+
+/* TOPBAR */
+.topbar{flex-shrink:0;height:52px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:0}
+.brand{font-family:var(--serif);font-size:22px;color:var(--cream);margin-right:auto}
+.brand span{color:var(--violet)}
+.client-block{text-align:center;position:absolute;left:50%;transform:translateX(-50%)}
+.client-name{font-size:13px;font-weight:600;color:var(--cream);letter-spacing:0.02em}
+.client-role{font-family:var(--mono);font-size:9px;color:var(--cream3);letter-spacing:1px;margin-top:1px}
+.status-block{display:flex;align-items:center;gap:8px;margin-left:auto}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.status-text{font-family:var(--mono);font-size:9px;color:var(--teal);letter-spacing:1px;text-transform:uppercase}
+
+/* TABS */
+.tabs{flex-shrink:0;height:44px;background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:stretch;padding:0 24px;gap:4px}
+.tab{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--cream3);padding:0 16px;cursor:pointer;border-bottom:2px solid transparent;display:flex;align-items:center;gap:8px;transition:all 0.15s}
+.tab:hover{color:var(--cream2)}
+.tab.active{color:var(--violet);border-bottom-color:var(--violet)}
+.tab-badge{font-size:8px;padding:2px 6px;border-radius:100px;background:var(--cream4)}
+.tab.active .tab-badge{background:var(--violet-soft);color:var(--violet)}
+
+/* MAIN */
+.main{flex:1;min-height:0;display:flex;overflow:hidden;background:var(--bg)}
+
+/* PANELS */
+.panel{display:none;flex:1;overflow:hidden}
+.panel.active{display:flex}
+
+/* ── COMPANIES ── */
+#panel-companies{flex-direction:row}
+.co-sidebar{width:220px;flex-shrink:0;border-right:1px solid var(--border);overflow-y:auto;background:var(--bg2)}
+.sb-label{font-family:var(--mono);font-size:7px;letter-spacing:2px;text-transform:uppercase;color:var(--cream3);padding:16px 14px 6px}
+.sidebar-featured{padding:12px 14px;border-left:3px solid var(--violet);background:var(--violet-soft);cursor:pointer;transition:background 0.15s}
+.sidebar-featured:hover{background:rgba(124,111,232,0.18)}
+.sidebar-featured.active{background:rgba(124,111,232,0.22)}
+.sf-eyebrow{font-family:var(--mono);font-size:8px;letter-spacing:1px;text-transform:uppercase;color:var(--violet);margin-bottom:4px}
+.sf-name{font-size:13px;font-weight:700;color:var(--cream);margin-bottom:2px}
+.sf-sub{font-size:10.5px;color:var(--cream3)}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;border-left:3px solid transparent;transition:all 0.12s}
+.sidebar-item:hover{background:rgba(255,255,255,0.02)}
+.sidebar-item.active.t1{border-left-color:var(--violet);background:var(--violet-soft)}
+.sidebar-item.active.t2{border-left-color:var(--teal);background:var(--teal-soft)}
+.sb-idx{font-family:var(--mono);font-size:9px;color:var(--cream3);min-width:18px}
+.sidebar-item.active.t1 .sb-idx{color:var(--violet)}
+.sidebar-item.active.t2 .sb-idx{color:var(--teal)}
+.sb-info{}
+.sb-cname{font-size:11px;font-weight:600;color:var(--cream2)}
+.sb-sector{font-size:9.5px;color:var(--cream3);margin-top:1px}
+.co-detail{flex:1;overflow-y:auto;padding:40px 48px 60px}
+.co-detail-view{display:none}
+.co-detail-view.active{display:block}
+.co-tier{font-family:var(--mono);font-size:8px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.co-tier.t1{color:var(--violet)}
+.co-tier.t2{color:var(--teal)}
+.co-tier.featured{color:var(--violet)}
+.co-name{font-family:var(--serif);font-size:48px;line-height:1.0;color:var(--cream);margin-bottom:8px}
+.co-sector{font-family:var(--mono);font-size:9px;color:var(--cream3);letter-spacing:1px;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--border)}
+.numbers-row{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.num-pill{font-family:var(--mono);font-size:10px;color:var(--amber);border:1px solid rgba(212,151,63,0.25);border-radius:100px;padding:4px 12px;background:rgba(212,151,63,0.06)}
+.co-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+.co-grid-label{font-family:var(--mono);font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cream3);margin-bottom:10px}
+.co-titles li{font-size:12.5px;color:var(--teal);list-style:none;padding:3px 0}
+.tmpl-big{font-family:var(--serif);font-size:52px;color:var(--cream4);line-height:1;margin-bottom:6px}
+.tmpl-name{font-family:var(--mono);font-size:9px;color:var(--cream3);letter-spacing:1px}
+.context-card{background:var(--bg2);border-top:3px solid var(--violet);border-radius:0 0 6px 6px;padding:20px 22px}
+.context-card.t2{border-top-color:var(--teal)}
+.context-label{font-family:var(--mono);font-size:7.5px;letter-spacing:3px;text-transform:uppercase;color:var(--violet);margin-bottom:12px}
+.context-card.t2 .context-label{color:var(--teal)}
+.context-body{font-family:var(--serif);font-size:17px;font-weight:300;color:var(--cream);line-height:1.65;font-style:italic}
+
+/* ── SCRIPTS ── */
+#panel-scripts{flex-direction:column;overflow:hidden}
+.scripts-head{flex-shrink:0;padding:24px 32px 0;border-bottom:1px solid var(--border);background:var(--bg)}
+.scripts-title{font-family:var(--serif);font-size:26px;color:var(--cream);margin-bottom:4px}
+.scripts-sub{font-size:11px;color:var(--cream3);margin-bottom:16px}
+.tmpl-choices{display:flex;gap:0;margin-bottom:0}
+.tmpl-choice{flex:1;padding:12px 16px;border:1px solid var(--border);border-bottom:none;border-radius:6px 6px 0 0;cursor:pointer;transition:all 0.15s;margin-right:4px}
+.tmpl-choice:last-child{margin-right:0}
+.tmpl-choice:hover{background:var(--bg3)}
+.tmpl-choice.active{background:var(--violet-soft);border-color:var(--violet)}
+.tc-letter{font-family:var(--serif);font-size:22px;font-weight:300;color:var(--cream4);margin-bottom:4px}
+.tmpl-choice.active .tc-letter{color:var(--violet)}
+.tc-name{font-family:var(--mono);font-size:9px;letter-spacing:1px;color:var(--cream3)}
+.tc-for{font-size:8px;color:var(--cream3);font-weight:400;margin-top:2px}
+.scripts-body{flex:1;min-height:0;overflow-y:auto;padding:0 32px 48px;background:var(--bg)}
+.conn-strip{display:flex;align-items:center;gap:16px;padding:14px 18px;border-left:3px solid var(--violet);background:var(--bg2);margin:20px 0 16px;border-radius:0 6px 6px 0}
+.conn-label{font-family:var(--mono);font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--violet);flex-shrink:0}
+.conn-count{font-family:var(--mono);font-size:9px;color:var(--cream3);flex-shrink:0}
+.conn-text{font-size:12px;color:var(--cream2);flex:1}
+.tmpl-panel{display:none}
+.tmpl-panel.active{display:block}
+.tmpl-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.tmpl-head{background:var(--bg3);padding:12px 18px;display:flex;align-items:center;justify-content:space-between}
+.tmpl-head-label{font-family:var(--mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--violet)}
+.tmpl-wc{font-family:var(--mono);font-size:9px;color:var(--cream3)}
+.tmpl-body{padding:20px 22px;font-size:13px;color:var(--cream2);line-height:1.85;white-space:pre-wrap}
+.tmpl-footer{padding:12px 18px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;background:var(--bg3)}
+
+/* ── REPLIES ── */
+#panel-replies{flex-direction:column;overflow:hidden}
+.replies-scroll{flex:1;min-height:0;overflow-y:auto;padding:28px 32px 48px}
+.reply-card{flex-shrink:0;background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-top:12px}
+.reply-card:first-child{margin-top:0}
+.reply-head{background:var(--bg3);padding:12px 18px;display:flex;align-items:center;gap:12px}
+.reply-num{font-family:var(--mono);font-size:9px;color:var(--violet);letter-spacing:1px}
+.reply-situation{font-size:13px;font-weight:600;color:var(--cream)}
+.reply-body{padding:16px 20px;font-size:13px;color:var(--cream2);line-height:1.85;white-space:pre-wrap}
+.reply-footer{padding:10px 18px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;background:var(--bg3)}
+
+/* ── WARM UP ── */
+#panel-warmup{overflow-y:auto}
+.warmup-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:28px 32px 48px}
+.wu-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.wu-head{background:var(--bg3);padding:12px 18px;display:flex;align-items:center;justify-content:space-between}
+.wu-title{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--violet)}
+.wu-body{padding:18px 20px}
+.wu-item{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--border2);font-size:12.5px;color:var(--cream2)}
+.wu-item:last-child{border-bottom:none}
+.wu-dot{width:5px;height:5px;border-radius:50%;background:var(--violet);flex-shrink:0;margin-top:6px}
+.kw-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border2)}
+.kw-row:last-child{border-bottom:none}
+.kw-text{font-family:var(--mono);font-size:11px;color:var(--cream2)}
+.kw-copy{font-family:var(--mono);font-size:8px;letter-spacing:1px;text-transform:uppercase;color:var(--violet);cursor:pointer;padding:4px 8px;border:1px solid var(--violet-mid);border-radius:3px;background:var(--violet-soft);transition:all 0.15s}
+.kw-copy:hover{background:var(--violet);color:white}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.compare-col{}
+.compare-label{font-family:var(--mono);font-size:8px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;padding:4px 10px;border-radius:3px}
+.compare-label.good{color:var(--green);background:var(--green-soft)}
+.compare-label.bad{color:var(--red);background:rgba(224,82,82,0.08)}
+.compare-text{font-size:12px;color:var(--cream2);line-height:1.65;padding:10px 12px;border-left:2px solid;border-radius:0 4px 4px 0}
+.compare-text.good{border-color:var(--green)}
+.compare-text.bad{border-color:var(--red)}
+.ai-prompt-block{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:14px 16px;font-family:var(--mono);font-size:11px;color:var(--cream2);line-height:1.75;margin-top:12px}
+
+/* COPY BUTTON */
+.copy-btn{font-family:var(--mono);font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;background:var(--violet-soft);color:var(--violet);border:1px solid var(--violet-mid);padding:7px 16px;border-radius:3px;cursor:pointer;transition:all 0.15s;white-space:nowrap}
+.copy-btn:hover{background:var(--violet);color:white;border-color:var(--violet)}
+.copy-btn.copied{background:var(--green-soft);color:var(--green);border-color:rgba(74,222,128,0.25)}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="brand">Ark<span>.</span></div>
+  <div class="client-block">
+    <div class="client-name">Venkatesh Khadpe</div>
+    <div class="client-role">Data Analyst · Business Analyst · Melbourne</div>
+  </div>
+  <div class="status-block">
+    <div class="pulse-dot"></div>
+    <div class="status-text">Full Work Rights · Available Now</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('companies',this)">Companies <span class="tab-badge">16</span></div>
+  <div class="tab" onclick="switchTab('scripts',this)">Scripts <span class="tab-badge">3</span></div>
+  <div class="tab" onclick="switchTab('replies',this)">Replies <span class="tab-badge">3</span></div>
+  <div class="tab" onclick="switchTab('warmup',this)">Warm Up <span class="tab-badge">4</span></div>
+</div>
+
+<div class="main">
+
+  <!-- ── COMPANIES ── -->
+  <div id="panel-companies" class="panel active">
+    <div class="co-sidebar">
+
+      <div class="sb-label">Priority First</div>
+      <div class="sidebar-featured active" id="sb-coles" onclick="showCompany('coles')">
+        <div class="sf-eyebrow">Warm Contact · Priority 1</div>
+        <div class="sf-name">Coles Group</div>
+        <div class="sf-sub">Current employer · internal network exists</div>
+      </div>
+
+      <div class="sb-label">Tier 1</div>
+      <div class="sidebar-item t1" id="sb-bendigo" onclick="showCompany('bendigo')"><span class="sb-idx">01</span><div class="sb-info"><div class="sb-cname">Bendigo and Adelaide Bank</div><div class="sb-sector">Banking</div></div></div>
+      <div class="sidebar-item t1" id="sb-anz" onclick="showCompany('anz')"><span class="sb-idx">02</span><div class="sb-info"><div class="sb-cname">ANZ Bank</div><div class="sb-sector">Banking</div></div></div>
+      <div class="sidebar-item t1" id="sb-nab" onclick="showCompany('nab')"><span class="sb-idx">03</span><div class="sb-info"><div class="sb-cname">NAB</div><div class="sb-sector">Banking</div></div></div>
+      <div class="sidebar-item t1" id="sb-telstra" onclick="showCompany('telstra')"><span class="sb-idx">04</span><div class="sb-info"><div class="sb-cname">Telstra</div><div class="sb-sector">Telecommunications</div></div></div>
+      <div class="sidebar-item t1" id="sb-woolworths" onclick="showCompany('woolworths')"><span class="sb-idx">05</span><div class="sb-info"><div class="sb-cname">Woolworths Group</div><div class="sb-sector">Retail / FMCG</div></div></div>
+      <div class="sidebar-item t1" id="sb-deloitte" onclick="showCompany('deloitte')"><span class="sb-idx">06</span><div class="sb-info"><div class="sb-cname">Deloitte Australia</div><div class="sb-sector">Professional Services</div></div></div>
+      <div class="sidebar-item t1" id="sb-vicgov" onclick="showCompany('vicgov')"><span class="sb-idx">07</span><div class="sb-info"><div class="sb-cname">Victorian State Government</div><div class="sb-sector">Government</div></div></div>
+      <div class="sidebar-item t1" id="sb-auspost" onclick="showCompany('auspost')"><span class="sb-idx">08</span><div class="sb-info"><div class="sb-cname">Australia Post</div><div class="sb-sector">Logistics</div></div></div>
+
+      <div class="sb-label">Tier 2</div>
+      <div class="sidebar-item t2" id="sb-quantium" onclick="showCompany('quantium')"><span class="sb-idx">09</span><div class="sb-info"><div class="sb-cname">Quantium</div><div class="sb-sector">Data Consultancy</div></div></div>
+      <div class="sidebar-item t2" id="sb-iag" onclick="showCompany('iag')"><span class="sb-idx">10</span><div class="sb-info"><div class="sb-cname">IAG</div><div class="sb-sector">Insurance</div></div></div>
+      <div class="sidebar-item t2" id="sb-kpmg" onclick="showCompany('kpmg')"><span class="sb-idx">11</span><div class="sb-info"><div class="sb-cname">KPMG Australia</div><div class="sb-sector">Professional Services</div></div></div>
+      <div class="sidebar-item t2" id="sb-unisa" onclick="showCompany('unisa')"><span class="sb-idx">12</span><div class="sb-info"><div class="sb-cname">University of South Australia</div><div class="sb-sector">Education</div></div></div>
+      <div class="sidebar-item t2" id="sb-melbuni" onclick="showCompany('melbuni')"><span class="sb-idx">13</span><div class="sb-info"><div class="sb-cname">University of Melbourne</div><div class="sb-sector">Education</div></div></div>
+      <div class="sidebar-item t2" id="sb-healthvic" onclick="showCompany('healthvic')"><span class="sb-idx">14</span><div class="sb-info"><div class="sb-cname">Health Victoria</div><div class="sb-sector">Healthcare / Government</div></div></div>
+      <div class="sidebar-item t2" id="sb-reece" onclick="showCompany('reece')"><span class="sb-idx">15</span><div class="sb-info"><div class="sb-cname">Reece Group</div><div class="sb-sector">Trade Distribution</div></div></div>
+      <div class="sidebar-item t2" id="sb-jbhifi" onclick="showCompany('jbhifi')"><span class="sb-idx">16</span><div class="sb-info"><div class="sb-cname">JB Hi-Fi</div><div class="sb-sector">Consumer Electronics Retail</div></div></div>
+    </div>
+
+    <div class="co-detail" id="co-detail">
+
+      <!-- COLES -->
+      <div class="co-detail-view active" id="detail-coles">
+        <div class="co-tier featured">Warm Contact · Priority First</div>
+        <div class="co-name">Coles Group</div>
+        <div class="co-sector">Retail · Corporate Analytics · Melbourne HQ</div>
+        <div class="numbers-row">
+          <span class="num-pill">3 years retail floor experience</span>
+          <span class="num-pill">High-volume transaction environment</span>
+        </div>
+        <div class="co-grid">
+          <div><div class="co-grid-label">Find on LinkedIn</div><ul class="co-titles"><li>Data Analyst, Customer Analytics</li><li>Business Analyst, Merchandise</li><li>Insights Analyst, Retail Operations</li></ul></div>
+          <div><div class="co-grid-label">Use Template</div><div class="tmpl-big">A</div><div class="tmpl-name">Primary Outreach</div></div>
+        </div>
+        <div class="context-card">
+          <div class="context-label">Direction</div>
+          <div class="context-body">You already know how Coles data behaves on the floor. Find the Analytics Manager or People and Data Lead on LinkedIn and reference the operational side you've seen firsthand, most analysts applying to Coles corporate have never touched a scanner.</div>
+        </div>
+      </div>
+
+      <!-- BENDIGO -->
+      <div class="co-detail-view" id="detail-bendigo">
+        <div class="co-tier t1">Tier 1</div>
+        <div class="co-name">Bendigo and Adelaide Bank</div>
+        <div class="co-sector">Banking · Dual HQ Bendigo and Melbourne</div>
+        <div class="numbers-row"><span class="num-pill">SQL and CRM experience from banking</span></div>
+        <div class="co-grid">
+          <div><div class="co-grid-label">Find on LinkedIn</div><ul class="co-titles"><li>Business Intelligence Manager</li><li>Data Analytics Lead</li><li>Business Analyst, Retail Banking</li></ul></div>
+          <div><div class="co-grid-label">Use Template</div><div class="tmpl-big">A</div><div class="tmpl-name">Primary Outreach</div></div>
+        </div>
+        <div class="context-card">
+          <div class="context-label">Direction</div>
+          <div class="context-body">Banking is where your SQL and CRM work lives. Lead with the Kotak experience and how you used SQL to pull customer transaction data for campaign decisions, that is directly transferable to a bank this size.</div>
+        </div>
+      </div>
+
+      <!-- ANZ -->
+      <div class="co-detail-view" id="detail-anz">
+        <div class="co-tier t1">Tier 1</div>
+        <div class="co-name">ANZ Bank</div>
+        <div class="co-sector">Major Bank · Melbourne HQ</div>
+        <div class="numbers-row"><span class="num-pill">Customer data analysis via SQL and Excel</span></div>
+        <div class="co-grid">
+          <div><div class="co-grid-label">Find on LinkedIn</div><ul class="co-titles"><li>Data Analyst, Retail Banking</li><li>Business Analyst, Digital</li><li>Analytics Graduate, Data Chapter</li></ul></div>
+          <div><div class="co-grid-label">Use Template</div><div class="tmpl-big">B</div><div class="tmpl-name">Finance Leader</div></div>
+        </div>
+        <div class="context-card">
+          <div class="context-label">Direction</div>
+          <div class="context-body">ANZ runs a structured graduate and analyst intake. Search for the Data Chapter Lead or Analytics Recruiter and keep your note tight on the banking background rather than the retail experience.</div>
+        </div>
+      </div>
+
+      <!-- NAB -->
+      <div class="co-detail-view" id="detail-nab">
+        <div class="co-tier t1">Tier 1</div>
+        <div class="co-name">NAB</div>
+        <div class="co-sector">Major Bank · Melbourne HQ</div>
+        <div class="numbers-row"><span class="num-pill">SQL and Excel from banking transaction data</span></div>
+        <div class="co-grid">
+          <div><div class="co-grid-label">Find on LinkedIn</div><ul class="co-titles"><li>Data Analyst, Customer</li><li>Business Analyst, Technology</li><li>ICT Analyst, Enterprise Data</li></ul></div>
+          <div><div class="co-grid-label">Use Template</div><div class="tmpl-big">B</div><div class="tmpl-name">Finance Leader</div></div>
+        </div>
+        <div class="context-card">
+          <div class="context-label">Direction</div>
+          <div class="context-body">NAB's data function is large and organised by chapter. Target the Data and Analytics Recruiter or a Chapter Lead directly and mention the UniSA IT Master's alongside the banking SQL experience.</div>
+        </div>
+      </div>
+
+      <!-- TELSTRA -->
+      <div class="co-detail-view" id="detail-telstra">
+        <div class="co-tier t1">Tier 1</div>
+        <div class="co-name">Telstra</div>
+        <div class="co-sector">Telecommunications · Melbourne HQ</div>
+        <div class="numbers-row"><span class="num-pill">Local UniSA Master's in IT</span></div>
+        <div class="co-grid">
+          <div><div class="co-grid-label">Find on LinkedIn</div><ul class="co-titles"><li>Data Analyst, Customer Insights</li><li>Business Analyst, Enterprise</li><li>Systems Analyst, Network Data</li></ul></div>
+          <div><div class="co-grid-label">Use Template</div><div class="tmpl-big">A</div><div class="tmpl-name">Primary Outreach</div></div>
+        </div>
+        <div class="context-card">
+          <div class="context-label">Direction</div>
+          <div class="context-body">Telstra has a significant Melbourne data function. The IT Master's is the right credential to lead with here, then bring in the SQL and Power BI work to show you can operate technically from day one.</div>
+        </div>
+      </div>
+
+      <!-- WOOLWORTHS -->
+      <div class="co-detail-view" id="detail-woolworths">
+        <div class="co-tier t1">Tier 1</div>
+        <div class="co-name">Woolworths Group</div>
+        <div class="co-sector">Retail / FMCG · Corporate Analytics · Macquarie Park</div>
+        <div class="numbers-row"><span class="num-pill">3 years retail floor data exposure</span></div>
+        <div class="co-grid">
+          <div><div class="co-grid-label">Find on LinkedIn</div><ul class="co-titles"><li>Data Analyst, Merchandise Insights</li><li>Business Analyst, Supply Chain</li><li>Analytics Manager, Customer</li></ul></div>
+          <div><div class="co-grid-label">Use Template</div><div class="tmpl-big">A</div><div class="tmpl-name">Primary Outreach</div></div>
+        </div>
+        <div class="context-card">
+          <div class="context-label">Direction</div>
+          <div class="context-body">Same play as Coles, retail floor experience is the hook. Woolworths has a strong central analytics team and actively hires analysts who understand how data looks before it hits a dashboard.</div>
+        </div>
+      </div>
+
+      <!-- DELOITTE -->
+      <div class="co-detail-view" id="detail-deloitte">
+        <div class="co-tier t1">Tier 1</div>
+        <div class="co-name">Deloitte Australia</div>
+        <div class="co-sector">Professional Services · Analytics Practice · Melbourne</div>
+        <div class="numbers-row"><span class="num-pill">SQL, Excel, Power BI across banking and retail</span></div>
+        <div class="co-grid">
+          <div><div class="co-grid-label">Find on LinkedIn</div><ul class="co-titles"><li>Analyst, Data and AI</li><li>Business Analyst, Consulting</li><li>Graduate Analyst, Technology</li></ul></div>
+          <div><div class="co-grid-label">Use Template</div><div class="tmpl-big">C</div><div class="tmpl-name">Peer Referral</div></div>
+        </div>
+        <div class="context-card">
+          <div class="context-label">Direction</div>
+          <div class="context-body">Deloitte hires analysts with cross-industry exposure. Peer outreach to a current Analyst in the Data and AI practice is a warmer path than applying cold, ask about their experience and what the intake process looks like.</div>
+        </div>
+      </div>
+
+      <!-- VIC GOV -->
+      <div class="co-detail-view" id="detail-vicgov">
+        <div class="co-tier t1">Tier 1</div>
+        <div class="co-name">Victorian State Government</div>
+        <div class="co-sector">Government · Data and Digital · Melbourne</div>
+        <div class="numbers-row"><span class="num-pill">Full Australian work rights</span></div>
+        <div class="co-grid">
+          <div><div class="co-grid-label">Find on LinkedIn</div><ul class="co-titles"><li>Data Analyst, Digital Victoria</li><li>ICT Analyst, DPC Victoria</li><li>Business Analyst, Public Services</li></ul></div>
+          <div><div class="co-grid-label">Use Template</div><div class="tmpl-big">B</div><div class="tmpl-name">Finance Leader</div></div>
+        </div>
+        <div class="context-card">
+          <div class="context-label">Direction</div>
+          <div class="context-body">Victorian Government roles open regularly on Careers Victoria and LinkedIn. The ICT Analyst classification is a strong fit given your UniSA IT background. Target the ICT Recruitment Team or Digital Victoria directly.</div>
+        </div>
+      </div>
+
+      <!-- AUSPOST -->
+      <div class="co-detail-view" id="detail-auspost">
+        <div class="co-tier t1">Tier 1</div>
+        <div class="co-name">Australia Post</div>
+        <div class="co-sector">Logistics · Data and Analytics · Melbourne HQ</div>
+        <div class="numbers-row"><span class="num-pill">Operations exposure across warehousing and retail</span></div>
+        <div class="co-grid">
+          <div><div class="co-grid-label">Find on LinkedIn</div><ul class="co-titles"><li>Data Analyst, Network Operations</li><li>Business Analyst, Digital</li><li>ICT Analyst, Enterprise Platforms</li></ul></div>
+          <div><div class="co-grid-label">Use Template</div><div class="tmpl-big">A</div><div class="tmpl-name">Primary Outreach</div></div>
+        </div>
+        <div class="context-card">
+          <div class="context-label">Direction</div>
+          <div class="context-body">Australia Post's analytics team works heavily with operations and logistics data. Your warehouse and retail floor exposure is relevant context here, frame it as understanding how data is generated before it is collected.</div>
+        </div>
+      </div>
+
+      <!-- QUANTIUM -->
+      <div class="co-detail-view" id="detail-quantium">
+        <div class="co-tier t2">Tier 2</div>
+        <div class="co-name">Quantium</div>
+        <div class="co-sector">Data Analytics Consultancy · Melbourne and Sydney</div>
+        <div class="numbers-row"><span class="num-pill">SQL and Power BI on real banking data</span></div>
+        <div class="co-grid">
+          <div><div class="co-grid-label">Find on LinkedIn</div><ul class="co-titles"><li>Data Analyst, Retail</li><li>Associate Analyst</li><li>Graduate Analyst</li></ul></div>
+          <div><div class="co-grid-label">Use Template</div><div class="tmpl-big">C</div><div class="tmpl-name">Peer Referral</div></div>
+        </div>
+        <div class="context-card t2">
+          <div class="context-label">Direction</div>
+          <div class="context-body">Quantium works heavily with Woolworths retail data. The combination of retail floor understanding and SQL analytics is a genuine angle. Peer outreach to a current Associate Analyst is a better first step than applying directly.</div>
+        </div>
+      </div>
+
+      <!-- IAG -->
+      <div class="co-detail-view" id="detail-iag">
+        <div class="co-tier t2">Tier 2</div>
+        <div class="co-name">IAG</div>
+        <div class="co-sector">Insurance · Data Function · Melbourne and Sydney</div>
+        <div class="numbers-row"><span class="num-pill">Customer data analysis, Excel and SQL</span></div>
+        <div class="co-grid">
+          <div><div class="co-grid-label">Find on LinkedIn</div><ul class="co-titles"><li>Data Analyst, Customer</li><li>Business Analyst, Operations</li><li>Analytics Manager, Claims</li></ul></div>
+          <div><div class="co-grid-label">Use Template</div><div class="tmpl-big">B</div><div class="tmpl-name">Finance Leader</div></div>
+        </div>
+        <div class="context-card t2">
+          <div class="context-label">Direction</div>
+          <div class="context-body">IAG's data team works with customer and claims data, structurally similar to the customer transaction data you worked with at Kotak. Lead with the banking SQL background and the Power BI dashboard experience.</div>
+        </div>
+      </div>
+
+      <!-- KPMG -->
+      <div class="co-detail-view" id="detail-kpmg">
+        <div class="co-tier t2">Tier 2</div>
+        <div class="co-name">KPMG Australia</div>
+        <div class="co-sector">Professional Services · Analytics · Melbourne</div>
+        <div class="numbers-row"><span class="num-pill">Cross-industry exposure: banking, retail, manufacturing</span></div>
+        <div class="co-grid">
+          <div><div class="co-grid-label">Find on LinkedIn</div><ul class="co-titles"><li>Analyst, Data and Analytics</li><li>Business Analyst, Advisory</li><li>Graduate, Technology Consulting</li></ul></div>
+          <div><div class="co-grid-label">Use Template</div><div class="tmpl-big">C</div><div class="tmpl-name">Peer Referral</div></div>
+        </div>
+        <div class="context-card t2">
+          <div class="context-label">Direction</div>
+          <div class="context-body">KPMG values cross-sector understanding in junior analysts. The breadth across banking, retail, and manufacturing is worth naming directly. Peer outreach to a current Analyst in Advisory is the right first move.</div>
+        </div>
+      </div>
+
+      <!-- UNISA -->
+      <div class="co-detail-view" id="detail-unisa">
+        <div class="co-tier t2">Tier 2</div>
+        <div class="co-name">University of South Australia</div>
+        <div class="co-sector">Education · IT and Data · Adelaide (remote-friendly roles)</div>
+        <div class="numbers-row"><span class="num-pill">UniSA Master of IT, 2025</span></div>
+        <div class="co-grid">
+          <div><div class="co-grid-label">Find on LinkedIn</div><ul class="co-titles"><li>Business Analyst, IT Systems</li><li>IT Analyst, Enterprise Applications</li><li>Data Analyst, Research Services</li></ul></div>
+          <div><div class="co-grid-label">Use Template</div><div class="tmpl-big">C</div><div class="tmpl-name">Peer Referral</div></div>
+        </div>
+        <div class="context-card t2">
+          <div class="context-label">Direction</div>
+          <div class="context-body">Alumni connection is a genuine warm-up here. Contact the Careers Hub or Employer Partnerships team and ask about analyst openings or alumni referral pathways. You're a recent grad and they have an interest in your employment outcome.</div>
+        </div>
+      </div>
+
+      <!-- MELBOURNE UNI -->
+      <div class="co-detail-view" id="detail-melbuni">
+        <div class="co-tier t2">Tier 2</div>
+        <div class="co-name">University of Melbourne</div>
+        <div class="co-sector">Education · Data and IT · Parkville, Melbourne</div>
+        <div class="numbers-row"><span class="num-pill">IT Master's, local Australian qualification</span></div>
+        <div class="co-grid">
+          <div><div class="co-grid-label">Find on LinkedIn</div><ul class="co-titles"><li>Data Analyst, Student Systems</li><li>Business Analyst, IT Services</li><li>ICT Analyst, Infrastructure</li></ul></div>
+          <div><div class="co-grid-label">Use Template</div><div class="tmpl-big">A</div><div class="tmpl-name">Primary Outreach</div></div>
+        </div>
+        <div class="context-card t2">
+          <div class="context-label">Direction</div>
+          <div class="context-body">Universities hire data and IT analysts regularly and tend to be more open to candidates who studied locally. The UniSA credential lands well here. Target the IT Analyst Recruiter or People and Culture team directly.</div>
+        </div>
+      </div>
+
+      <!-- HEALTH VIC -->
+      <div class="co-detail-view" id="detail-healthvic">
+        <div class="co-tier t2">Tier 2</div>
+        <div class="co-name">Health Victoria</div>
+        <div class="co-sector">Healthcare / Government · Workforce Analytics · Melbourne</div>
+        <div class="numbers-row"><span class="num-pill">Full work rights, local qualification</span></div>
+        <div class="co-grid">
+          <div><div class="co-grid-label">Find on LinkedIn</div><ul class="co-titles"><li>Data Analyst, Workforce</li><li>Business Analyst, Clinical Systems</li><li>ICT Analyst, Digital Health</li></ul></div>
+          <div><div class="co-grid-label">Use Template</div><div class="tmpl-big">B</div><div class="tmpl-name">Finance Leader</div></div>
+        </div>
+        <div class="context-card t2">
+          <div class="context-label">Direction</div>
+          <div class="context-body">Victorian health departments post regularly on Careers Victoria and LinkedIn. The healthcare sector is one of your preferred industries and government roles are structured and repeatable to apply for. ICT Analyst classification fits your background well.</div>
+        </div>
+      </div>
+
+      <!-- REECE -->
+      <div class="co-detail-view" id="detail-reece">
+        <div class="co-tier t2">Tier 2</div>
+        <div class="co-name">Reece Group</div>
+        <div class="co-sector">Trade Distribution · Corporate Analytics · Melbourne HQ</div>
+        <div class="numbers-row"><span class="num-pill">Warehousing and operations exposure</span></div>
+        <div class="co-grid">
+          <div><div class="co-grid-label">Find on LinkedIn</div><ul class="co-titles"><li>Data Analyst, Supply Chain</li><li>Business Analyst, Operations</li><li>Analytics Manager, Trade</li></ul></div>
+          <div><div class="co-grid-label">Use Template</div><div class="tmpl-big">A</div><div class="tmpl-name">Primary Outreach</div></div>
+        </div>
+        <div class="context-card t2">
+          <div class="context-label">Direction</div>
+          <div class="context-body">Reece is a Melbourne-headquartered distributor with a growing data function. Your warehousing and supply chain exposure from part-time work is a genuine differentiator for their operations analytics team.</div>
+        </div>
+      </div>
+
+      <!-- JB HIFI -->
+      <div class="co-detail-view" id="detail-jbhifi">
+        <div class="co-tier t2">Tier 2</div>
+        <div class="co-name">JB Hi-Fi</div>
+        <div class="co-sector">Consumer Electronics Retail · Corporate Data · Melbourne HQ</div>
+        <div class="numbers-row"><span class="num-pill">3 years high-volume retail, customer behaviour exposure</span></div>
+        <div class="co-grid">
+          <div><div class="co-grid-label">Find on LinkedIn</div><ul class="co-titles"><li>Data Analyst, Merchandise</li><li>Business Analyst, Commercial</li><li>Insights Analyst, Customer</li></ul></div>
+          <div><div class="co-grid-label">Use Template</div><div class="tmpl-big">A</div><div class="tmpl-name">Primary Outreach</div></div>
+        </div>
+        <div class="context-card t2">
+          <div class="context-label">Direction</div>
+          <div class="context-body">JB Hi-Fi is Melbourne-headquartered retail with a real analytics team. Your checkout floor experience translates well here and the Power BI dashboard skills are directly relevant to their merchandise reporting needs.</div>
+        </div>
+      </div>
+
+    </div><!-- /co-detail -->
+  </div>
+
+  <!-- ── SCRIPTS ── -->
+  <div id="panel-scripts" class="panel">
+    <div class="scripts-head">
+      <div class="scripts-title">Approved <em>Scripts</em></div>
+      <div class="scripts-sub">Connection note is always pinned. Pick a template below and copy it.</div>
+      <div class="tmpl-choices">
+        <div class="tmpl-choice active" onclick="switchTemplate('a',this)">
+          <div class="tc-letter">A</div>
+          <div class="tc-name">Primary Outreach</div>
+          <div class="tc-for">Decision-maker at main target</div>
+        </div>
+        <div class="tmpl-choice" onclick="switchTemplate('b',this)">
+          <div class="tc-letter">B</div>
+          <div class="tc-name">Finance or Ops Leader</div>
+          <div class="tc-for">Smaller business, outcomes only</div>
+        </div>
+        <div class="tmpl-choice" onclick="switchTemplate('c',this)">
+          <div class="tc-letter">C</div>
+          <div class="tc-name">Peer Referral</div>
+          <div class="tc-for">No job ask, curiosity-led</div>
+        </div>
+      </div>
+    </div>
+    <div class="scripts-body">
+      <div class="conn-strip">
+        <div class="conn-label">Connection Note</div>
+        <div class="conn-count">Under 280 chars</div>
+        <div class="conn-text" id="conn-text">Hi [First Name], I'm a Data and Business Analyst based in Melbourne with an IT Master's from UniSA and SQL and Power BI experience from banking. I'd love to connect and learn how your team approaches analytics work.</div>
+        <button class="copy-btn" onclick="copyEl('conn-text','conn-btn')" id="conn-btn">Copy</button>
+      </div>
+
+      <div class="tmpl-panel active" id="tmpl-panel-a">
+        <div class="tmpl-card">
+          <div class="tmpl-head"><span class="tmpl-head-label">Template A , Primary Outreach</span><span class="tmpl-wc">~165 words</span></div>
+          <div class="tmpl-body" id="tmpl-body-a">Hi [First Name],
+
+I'll keep this short because I know you're busy.
+
+I'm a Data and Business Analyst based in Melbourne. I have a Master of IT from UniSA, and before that I spent time at Kotak Mahindra Bank pulling customer transaction data with SQL and Excel to build the reports that fed campaign targeting decisions. Before Kotak, I was doing IT support and CRM-based SQL queries at PNB MetLife.
+
+I've also spent the last three years in retail operations at a high-volume store, which gave me a different kind of data education: watching how customer behaviour actually plays out at the point of transaction, before it becomes a clean dataset.
+
+I'm looking for a Data Analyst or Business Analyst role at [Company] and wanted to reach out directly rather than just applying through a portal.
+
+Would you be open to a quick 15-minute call to see if there's a fit?
+
+Venkatesh</div>
+          <div class="tmpl-footer"><button class="copy-btn" onclick="copyEl('tmpl-body-a','btn-a')" id="btn-a">Copy template</button></div>
+        </div>
+      </div>
+
+      <div class="tmpl-panel" id="tmpl-panel-b">
+        <div class="tmpl-card">
+          <div class="tmpl-head"><span class="tmpl-head-label">Template B , Finance or Ops Leader</span><span class="tmpl-wc">~145 words</span></div>
+          <div class="tmpl-body" id="tmpl-body-b">Hi [First Name],
+
+I'm reaching out because I think what I've built matches what your team is likely working on.
+
+I'm a Data and Business Analyst in Melbourne with a local IT Master's from UniSA. Most of my analytical experience comes from banking: using SQL and Excel to clean and query customer transaction data, and building the reports that marketing and operations teams made decisions from.
+
+I check my own numbers twice before anyone else has to. That habit came from learning early that one wrong join can send a whole team in the wrong direction.
+
+I'm looking for analyst roles in organisations where the data actually drives decisions, not just reports.
+
+Would you be open to a short conversation about whether there's a need on your team?
+
+Venkatesh</div>
+          <div class="tmpl-footer"><button class="copy-btn" onclick="copyEl('tmpl-body-b','btn-b')" id="btn-b">Copy template</button></div>
+        </div>
+      </div>
+
+      <div class="tmpl-panel" id="tmpl-panel-c">
+        <div class="tmpl-card">
+          <div class="tmpl-head"><span class="tmpl-head-label">Template C , Peer Referral</span><span class="tmpl-wc">~130 words</span></div>
+          <div class="tmpl-body" id="tmpl-body-c">Hi [First Name],
+
+I'm not reaching out to ask for a referral. I just wanted to ask how you found your way into the analyst role at [Company].
+
+I'm a Data and Business Analyst in Melbourne, finishing a Master of IT from UniSA. I've got SQL and Power BI experience from two banking placements in India, and I've been in retail operations at Coles for the last three years while getting the local qualification sorted.
+
+I'm figuring out the best way to make that transition now, and I'm curious how people in roles like yours actually got there, whether it was through applying direct, a referral, or something else entirely.
+
+If you have ten minutes sometime, I'd genuinely appreciate it.
+
+Venkatesh</div>
+          <div class="tmpl-footer"><button class="copy-btn" onclick="copyEl('tmpl-body-c','btn-c')" id="btn-c">Copy template</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── REPLIES ── -->
+  <div id="panel-replies" class="panel">
+    <div class="replies-scroll">
+      <div class="reply-card">
+        <div class="reply-head"><span class="reply-num">Scenario 01</span><span class="reply-situation">They ask for your resume or more info</span></div>
+        <div class="reply-body" id="reply-body-1">Thanks for coming back to me.
+
+Resume attached. The short version: SQL and Power BI built on real banking transaction data at Kotak Mahindra, IT support and CRM work at PNB MetLife, and a Master of IT from UniSA completed last year. I'm in Melbourne, full work rights, and I can start immediately.
+
+Happy to jump on a call whenever suits you.</div>
+        <div class="reply-footer"><button class="copy-btn" onclick="copyEl('reply-body-1','rbtn-1')" id="rbtn-1">Copy reply</button></div>
+      </div>
+
+      <div class="reply-card">
+        <div class="reply-head"><span class="reply-num">Scenario 02</span><span class="reply-situation">They say not right now or nothing available</span></div>
+        <div class="reply-body" id="reply-body-2">Completely understand. No pressure at all.
+
+If something does open up on the data or analytics side in the next few months, I'd appreciate being kept in mind. I'll be in Melbourne and available.
+
+Thanks for taking the time to respond.</div>
+        <div class="reply-footer"><button class="copy-btn" onclick="copyEl('reply-body-2','rbtn-2')" id="rbtn-2">Copy reply</button></div>
+      </div>
+
+      <div class="reply-card">
+        <div class="reply-head"><span class="reply-num">Scenario 03</span><span class="reply-situation">Good exchange then silence for 7 or more days</span></div>
+        <div class="reply-body" id="reply-body-3">Hi [First Name], just following up on our conversation from last week.
+
+Still very interested in the opportunity. If the timing has shifted or there's a better person to speak to, just let me know and I'll take it from there.
+
+Either way, thanks again for the earlier conversation.</div>
+        <div class="reply-footer"><button class="copy-btn" onclick="copyEl('reply-body-3','rbtn-3')" id="rbtn-3">Copy reply</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── WARM UP ── -->
+  <div id="panel-warmup" class="panel">
+    <div class="warmup-grid">
+
+      <div class="wu-card">
+        <div class="wu-head"><div class="wu-title">What to Comment On</div></div>
+        <div class="wu-body">
+          <div class="wu-item"><div class="wu-dot"></div>Analytics Managers or Data Leads posting about hiring challenges or what they look for in junior analysts</div>
+          <div class="wu-item"><div class="wu-dot"></div>Melbourne data professionals sharing project wins, dashboard builds, or SQL tips</div>
+          <div class="wu-item"><div class="wu-dot"></div>Banking or retail industry posts about data quality, reporting, or BI tools</div>
+          <div class="wu-item"><div class="wu-dot"></div>Recruiters posting about open Data Analyst or Business Analyst roles in Melbourne</div>
+          <div class="wu-item"><div class="wu-dot"></div>Power BI or SQL community posts where you can add a specific observation from your own work</div>
+        </div>
+      </div>
+
+      <div class="wu-card">
+        <div class="wu-head"><div class="wu-title">How to Find These Posts</div></div>
+        <div class="wu-body">
+          <div class="kw-row"><span class="kw-text">data analyst Melbourne hiring</span><span class="kw-copy" onclick="copyKw(this,'data analyst Melbourne hiring')">Copy</span></div>
+          <div class="kw-row"><span class="kw-text">Power BI dashboard Australia</span><span class="kw-copy" onclick="copyKw(this,'Power BI dashboard Australia')">Copy</span></div>
+          <div class="kw-row"><span class="kw-text">SQL banking customer data analytics</span><span class="kw-copy" onclick="copyKw(this,'SQL banking customer data analytics')">Copy</span></div>
+          <div class="kw-row"><span class="kw-text">business analyst entry level Melbourne</span><span class="kw-copy" onclick="copyKw(this,'business analyst entry level Melbourne')">Copy</span></div>
+          <div class="kw-row"><span class="kw-text">retail analytics customer behaviour</span><span class="kw-copy" onclick="copyKw(this,'retail analytics customer behaviour')">Copy</span></div>
+        </div>
+      </div>
+
+      <div class="wu-card">
+        <div class="wu-head"><div class="wu-title">Good vs Bad Comment</div></div>
+        <div class="wu-body">
+          <div class="compare-grid">
+            <div class="compare-col">
+              <div class="compare-label good">Good</div>
+              <div class="compare-text good">At Kotak we found the same thing with campaign data. One bad join in the SQL and the targeting reports were pulling the wrong customer segment entirely. Nobody caught it until the campaign went live. Now I check every output twice before it leaves my hands.</div>
+            </div>
+            <div class="compare-col">
+              <div class="compare-label bad">Bad</div>
+              <div class="compare-text bad">Great post! Very insightful. I am also interested in data analytics and looking for opportunities in Melbourne. Would love to connect!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wu-card">
+        <div class="wu-head">
+          <div class="wu-title">AI Prompt , Personalised</div>
+          <button class="copy-btn" onclick="copyEl('ai-prompt','ai-btn')" id="ai-btn">Copy</button>
+        </div>
+        <div class="wu-body">
+          <div class="ai-prompt-block" id="ai-prompt">You are helping Venkatesh Khadpe, a Data and Business Analyst based in Melbourne, write a LinkedIn comment on a post about [topic].
+
+Venkatesh has a Master of IT from the University of South Australia, SQL and Power BI experience from two Indian banking roles (Kotak Mahindra Bank and PNB MetLife), and three years reading customer behaviour in high-volume retail at Coles while completing his local qualification.
+
+His voice is direct and grounded. He checks his numbers twice. He notices patterns in data before they show up in reports. He does not use filler phrases or generic enthusiasm.
+
+Write a comment that adds one specific observation from his actual experience. No more than 4 sentences. No offer to connect. No mention of job searching. End with a question that invites the original poster to respond.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+function switchTab(tab,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('panel-'+tab).classList.add('active');
+}
+function showCompany(slug){
+  document.querySelectorAll('.co-detail-view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item,.sidebar-featured').forEach(i=>i.classList.remove('active'));
+  document.getElementById('detail-'+slug).classList.add('active');
+  document.getElementById('sb-'+slug).classList.add('active');
+  document.getElementById('co-detail').scrollTop=0;
+}
+function switchTemplate(id,el){
+  document.querySelectorAll('.tmpl-choice').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tmpl-panel').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tmpl-panel-'+id).classList.add('active');
+}
+function copyEl(bodyId,btnId){
+  const text=document.getElementById(bodyId).textContent.trim();
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn=document.getElementById(btnId);
+    const orig=btn.textContent;
+    btn.textContent='Copied';
+    btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent=orig;btn.classList.remove('copied');},2000);
+  });
+}
+function copyKw(el,text){
+  navigator.clipboard.writeText(text);
+  const orig=el.textContent;
+  el.textContent='Done';
+  setTimeout(()=>{el.textContent=orig;},1500);
+}
+</script>
+</body>
+</html>
